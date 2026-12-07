@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rex's Recon Skill Pack</title>
+<meta name="description" content="38 defensive OSINT skills + a keyless CLI. Authorized targets only.">
+<meta property="og:title" content="Rex's Recon Skill Pack">
+<meta property="og:description" content="38 defensive OSINT skills + a keyless CLI. Authorized targets only.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rex's Recon Skill Pack">
+<meta name="twitter:description" content="38 defensive OSINT skills + a keyless CLI. Authorized targets only.">
+<meta name="twitter:image" content="og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="disclaimer">
+  Authorized targets only. Use these skills on domains, networks and orgs you own or have written permission to assess.
+</div>
+
+<header class="hero">
+  <div class="hero-banner">
+    <img src="banner.jpg" alt="Rex's Recon Skill Pack - Chicago night cyber-noir scene with hooded hacker, wolf, and skyline">
+  </div>
+  <div class="hero-content">
+    <h1>REX'S RECON SKILL PACK</h1>
+    <p class="tagline">38 OSINT skills // keyless CLI // bring your own keys</p>
+    <div class="hero-buttons">
+      <a href="https://github.com/masterxhackerx420-oss/rex-recon-skill-pack" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub</a>
+      <a href="https://masterxhackerx420-oss.github.io/rex-recon-skill-pack/" class="btn btn-secondary" target="_blank" rel="noopener">Docs site</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="skills" class="section">
+    <h2>Skill Browser</h2>
+    <div class="browser-controls">
+      <input type="search" id="search" placeholder="Search skills by name or summary..." aria-label="Search skills">
+      <div class="filters" id="filters">
+        <!-- chips injected by JS -->
+      </div>
+    </div>
+    <div class="skill-grid" id="skill-grid">
+      <!-- cards injected by JS -->
+    </div>
+  </section>
+
+  <section id="cli" class="section">
+    <h2>reconpack CLI</h2>
+    <p class="section-desc">Keyless Python CLI. Pure Python 3.9+, no third-party dependencies.</p>
+    <div class="cli-commands">
+      <div class="cmd"><code>reconpack list</code> <span>List all skills</span></div>
+      <div class="cmd"><code>reconpack search <term></code> <span>Search skills</span></div>
+      <div class="cmd"><code>reconpack show <id></code> <span>Show skill details</span></div>
+      <div class="cmd"><code>reconpack validate</code> <span>Validate the catalog</span></div>
+      <div class="cmd"><code>reconpack ct <domain></code> <span>Certificate transparency via crt.sh</span></div>
+      <div class="cmd"><code>reconpack dns <name></code> <span>DNS-over-HTTPS</span></div>
+      <div class="cmd"><code>reconpack takeover <name></code> <span>Dangling CNAME check, report only</span></div>
+      <div class="cmd"><code>reconpack email-auth <domain></code> <span>SPF/DKIM/DMARC</span></div>
+      <div class="cmd"><code>reconpack keys</code> <span>Show which optional keys are set, never their values</span></div>
+    </div>
+  </section>
+
+  <section id="install" class="section">
+    <h2>Install</h2>
+    <p class="section-desc">Pure Python 3.9+. No third-party dependencies.</p>
+    <div class="tabs">
+      <div class="tab-buttons" id="tab-buttons">
+        <button class="tab-btn active" data-tab="linux">Linux</button>
+        <button class="tab-btn" data-tab="windows">Windows</button>
+        <button class="tab-btn" data-tab="macos">macOS</button>
+        <button class="tab-btn" data-tab="ios">iOS</button>
+        <button class="tab-btn" data-tab="android">Android</button>
+      </div>
+      <div class="tab-content">
+        <div class="tab-pane active" id="linux">
+          <pre><code id="linux-code">git clone https://github.com/masterxhackerx420-oss/rex-recon-skill-pack.git && cd rex-recon-skill-pack && python3 -m venv .venv && source .venv/bin/activate && python -m pip install -e . && reconpack validate</code></pre>
+          <button class="copy-btn" data-target="linux-code">Copy</button>
+        </div>
+        <div class="tab-pane" id="windows">
+          <pre><code id="windows-code">git clone https://github.com/masterxhackerx420-oss/rex-recon-skill-pack.git; cd rex-recon-skill-pack; py -3 -m venv .venv; .venv\Scripts\Activate.ps1; python -m pip install -e .; reconpack validate</code></pre>
+          <button class="copy-btn" data-target="windows-code">Copy</button>
+        </div>
+        <div class="tab-pane" id="macos">
+          <pre><code id="macos-code">brew install python
+git clone https://github.com/masterxhackerx420-oss/rex-recon-skill-pack.git && cd rex-recon-skill-pack && python3 -m venv .venv && source .venv/bin/activate && python -m pip install -e . && reconpack validate</code></pre>
+          <button class="copy-btn" data-target="macos-code">Copy</button>
+        </div>
+        <div class="tab-pane" id="ios">
+          <pre><code id="ios-code"># In a-Shell:
+cd ~/Documents/rex-recon-skill-pack
+python3 -m reconpack list
+
+# In iSH:
+apk add python3 py3-pip git
+# then follow Linux steps</code></pre>
+          <button class="copy-btn" data-target="ios-code">Copy</button>
+        </div>
+        <div class="tab-pane" id="android">
+          <pre><code id="android-code">pkg update && pkg install python git
+# then follow Linux steps (use python instead of python3)
+git clone https://github.com/masterxhackerx420-oss/rex-recon-skill-pack.git && cd rex-recon-skill-pack && python -m venv .venv && source .venv/bin/activate && python -m pip install -e . && reconpack validate</code></pre>
+          <button class="copy-btn" data-target="android-code">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="keys" class="section">
+    <h2>Bring Your Own Keys (optional)</h2>
+    <p class="section-desc">The pack is keyless by default. Optional keys unlock higher rate limits or extra data sources. Copy <code>.env.example</code> to <code>.reconpack.env</code> (gitignored). Never commit values.</p>
+    <div class="keys-list">
+      <div class="key-item"><code>RECONPACK_GITHUB_TOKEN</code> <span>Higher rate limits and code search for your own org</span></div>
+      <div class="key-item"><code>RECONPACK_CENSYS_API_ID</code> + <code>RECONPACK_CENSYS_API_SECRET</code> <span>Extra certificate search for ct</span></div>
+      <div class="key-item"><code>RECONPACK_SECURITYTRAILS_API_KEY</code> <span>Passive DNS history for dns --history</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>MIT licensed. Built by Rex Winters / WolfSec.</p>
+  <div class="footer-links">
+    <a href="https://x.com/RexWinters420" target="_blank" rel="noopener">X / Twitter</a>
+    <a href="https://debiangang.com" target="_blank" rel="noopener">DebianGang</a>
+    <a href="https://masterxhackerx420-oss.github.io/wolfsec/" target="_blank" rel="noopener">WolfSec</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
